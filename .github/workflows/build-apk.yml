@@ -23,14 +23,19 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Extract KL project
-        run: unzip -o KL_Android_Project.zip
+        run: |
+          unzip -o KL_Android_Project.zip
+          find . -name settings.gradle
 
       - name: Build debug APK
-        working-directory: KL_Android_Project
-        run: gradle assembleDebug
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name settings.gradle | head -n 1)")
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: kl-debug-apk
-          path: KL_Android_Project/app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
+    
