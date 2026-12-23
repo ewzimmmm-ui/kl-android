@@ -24,7 +24,7 @@ jobs:
 
       - name: Extract KL project
         run: |
-          unzip -o KL_Android_Project.zip
+          unzip -o kl.android.projects.zip
           find . -name settings.gradle
 
       - name: Build debug APK
@@ -38,4 +38,3 @@ jobs:
         with:
           name: kl-debug-apk
           path: "**/app/build/outputs/apk/debug/app-debug.apk"
-    
